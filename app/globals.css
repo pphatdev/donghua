@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@layer base {
+    :root {
+        --bg: #fffdf7;
+        --surface: #fff9ef;
+        --ink: #1f2937;
+        --ink-soft: #4b5563;
+        --accent: #dc5f2b;
+        --accent-deep: #b5471d;
+    }
+
+    @theme {
+        --color-background: var(--bg);
+        --color-foreground: var(--ink);
+        --font-sans: var(--font-manrope);
+        --font-mono: var(--font-space-grotesk);
+    }
+
+    * {
+        @apply border-current;
+    }
+
+    body {
+        @apply bg-(--bg) text-(--ink) font-sans;
+    }
+}
+
+@layer components {
+    .font-display {
+        @apply font-['Space_Grotesk'];
+    }
+
+    .hero-glow {
+        animation: heroFloat 9s ease-in-out infinite;
+    }
+
+    .hero-grid {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+        background-size: 34px 34px;
+        mask-image: radial-gradient(circle at center, black 24%, transparent 82%);
+    }
+
+    .hero-noise {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.7px, transparent 0.7px);
+        background-size: 12px 12px;
+    }
+
+    .hero-slide-enter {
+        animation: heroSlideEnter 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-progress {
+        transform-origin: left;
+        animation: heroProgress linear forwards;
+    }
+
+    .hero-poster-ring {
+        animation: heroPulseRing 8s ease-in-out infinite;
+        filter: blur(8px);
+    }
+
+    .hero-poster-shadow {
+        animation: heroPosterShadow 6s ease-in-out infinite;
+    }
+
+    .hero-shimmer {
+        animation: heroShimmer 5.5s ease-in-out infinite;
+    }
+
+    .nav-link {
+        @apply inline-block rounded-full bg-transparent px-[0.95rem] py-[0.45rem];
+        @apply text-sm font-bold text-(--ink);
+        @apply transition-all duration-200 ease-out;
+        @apply hover:bg-white hover:-translate-y-0.5;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1;
+        @apply whitespace-nowrap rounded-full border border-black/10;
+        @apply bg-white px-3 py-1 text-xs font-bold text-(--ink-soft);
+        @apply transition-transform duration-200;
+        @apply hover:-translate-y-0.5;
+    }
+
+    .chip-active {
+        @apply bg-orange-50 text-orange-700 border-orange-200;
+    }
+
+    .pphat-btn {
+        @apply relative inline-flex items-center justify-center;
+        @apply rounded-[0.9rem] border-2 border-black/12;
+        @apply px-5 py-2.5 font-black tracking-wider;
+        @apply shadow-[0_6px_0_rgba(0,0,0,0.15)];
+        @apply transition-all duration-75 ease-out;
+        @apply hover:brightness-103;
+        @apply active:translate-y-1 active:shadow-[0_3px_0_rgba(0,0,0,0.18)];
+    }
+
+    @media (max-width: 640px) {
+        .pphat-btn {
+            @apply shadow-[0_4px_0_rgba(0,0,0,0.15)];
+        }
+    }
+}
+
+@keyframes heroFloat {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(0, -10px, 0) scale(1.04);
+    }
+}
+
+@keyframes heroSlideEnter {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.985);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes heroProgress {
+    0% {
+        transform: scaleX(0);
+    }
+
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes heroPulseRing {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 0.85;
+        transform: scale(1.03);
+    }
+}
+
+@keyframes heroPosterShadow {
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+
+    50% {
+        transform: translateY(10px);
+        opacity: 0.65;
+    }
+}
+
+@keyframes heroShimmer {
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 0.9;
+    }
+
+    42% {
+        transform: translateX(360%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(360%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-glow,
+    .hero-slide-enter,
+    .hero-progress,
+    .hero-poster-ring,
+    .hero-poster-shadow,
+    .hero-shimmer {
+        animation: none;
+    }
+}

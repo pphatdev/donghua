@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#172554"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <path d="M120 330 C220 140 430 170 530 330 C610 460 700 420 760 360" stroke="#bfdbfe" stroke-width="16" fill="none"/>
+  <text x="60" y="430" fill="#dbeafe" font-size="66" font-family="sans-serif" font-weight="700">Eternal Ink</text>
+</svg>
